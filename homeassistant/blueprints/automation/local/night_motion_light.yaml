@@ -54,7 +54,7 @@ conditions:
   - alias: "Illuminance check"
     condition: state
     entity_id: !input illuminance_threshold
-    state: "false"
+    state: "off"
 
 actions:
   - alias: "Turn on the light"
