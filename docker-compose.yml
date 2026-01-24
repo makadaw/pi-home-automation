@@ -43,7 +43,7 @@ services:
 
   # Home assistant
   assistant:
-    image: ghcr.io/home-assistant/home-assistant:2024.2
+    image: ghcr.io/home-assistant/home-assistant:2026.1.3
     container_name: "hass"
     restart: unless-stopped
     network_mode: host
