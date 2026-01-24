@@ -14,7 +14,7 @@ advanced:
   network_key: '!secret network_key'
   last_seen: ISO_8601
   elapsed: false
-  log_level: warn
+  log_level: warning
 device_options: {}
 frontend:
   enabled: true
