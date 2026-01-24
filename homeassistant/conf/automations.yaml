@@ -91,11 +91,12 @@
 - alias: Woonkamer night lights
   description: 'Turn on Hecktor lights at night on the montion'
   use_blueprint:
-    path: homeassistant/motion_light.yaml
+    path: local/night_motion_light.yaml
     input:
       motion_entity: binary_sensor.tradfri_occ_sensor_01_occupancy
       light_target: 
         entity_id: light.tradfri_led_e27_white_1000_01_light
+      illuminance_threshold: binary_sensor.tradfri_occ_sensor_01_illuminance_above_threshold 
       no_motion_wait: 200 
 
       #- alias: Bedroom wall witch
