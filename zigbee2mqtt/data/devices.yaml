@@ -19,8 +19,6 @@
   friendly_name: xiaomi_aqara_th_1
   retain: true
   debounce: 1
-'0xec1bbdfffed500fd':
-  friendly_name: wallswitch_01
 '0x588e81fffe58ea99':
   friendly_name: tradfri_occ_sensor_01
 '0x84fd27fffee10a6f':
@@ -35,7 +33,5 @@
   availability: true
 '0x84ba20fffe320145':
   friendly_name: tradfri_button_04
-'0x001788010b015e78':
-  friendly_name: hue_wall_switch_01
 '0x84ba20fffef2e9ec':
   friendly_name: askvader_switch_01
