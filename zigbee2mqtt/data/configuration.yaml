@@ -1,5 +1,5 @@
-homeassistant: true
-permit_join: false
+homeassistant:
+  enabled: true
 mqtt:
   base_topic: zigbee2mqtt
   server: mqtt://mqtt:1883
@@ -7,6 +7,7 @@ mqtt:
   password: '!secret password'
   client_id: Z2M HUB
 serial:
+  adapter: zstack
   port: /dev/ttyACM0
   disable_led: true
 advanced:
@@ -14,7 +15,10 @@ advanced:
   last_seen: ISO_8601
   elapsed: false
   log_level: warn
+device_options: {}
 frontend:
+  enabled: true
   port: 8080
 devices: devices.yaml
 groups: groups.yaml
+version: 4
