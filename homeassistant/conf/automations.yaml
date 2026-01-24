@@ -15,8 +15,9 @@
         entity_id: switch.control_outlet_01
       elevation_shift: -3
 
-- alias: Porch lights
-  description: ''
+- id: porch_lights_sensor_sun
+  alias: Porch lights
+  description: 'Control porch lights with an occ sensor and sun position'
   use_blueprint:
     path: local/motion_sun_light.yaml
     input:

@@ -75,7 +75,7 @@ views:
             entity: sensor.hue_occ_sensor_01_temperature
           - type: weather-forecast
             entity: weather.home
-          - type: 'custom:sun-card'
+          - type: custom:horizon-card
   - path: master_bedroom
     icon: mdi:bed-king
     title: Master Bedroom
@@ -138,7 +138,7 @@ views:
     cards:
       - type: vertical-stack
         cards:
-          - type: 'custom:sun-card'
+          - type: custom:horizon-card
           - entity: switch.control_outlet_01
             name: Garden Lights
             type: button
@@ -160,23 +160,13 @@ views:
           - entity: sensor.zigbee2mqtt_bridge_state
           - entity: sensor.zigbee2mqtt_version
           - entity: sensor.zigbee2mqtt_coordinator_version
-      - type: vertical-stack
+      - type: custom:auto-entities
         title: Batteries state
-        cards:
-          - type: entities
-            entities:
-              - type: custom:battery-entity
-                entity: sensor.tradfri_button_01_battery
-              - type: custom:battery-entity
-                entity: sensor.tradfri_button_02_battery
-              - type: custom:battery-entity
-                entity: sensor.tradfri_button_03_battery
-              - type: custom:battery-entity
-                entity: sensor.tradfri_occ_sensor_01_battery
-              - type: custom:battery-entity
-                entity: sensor.xiaomi_aqara_th_1_battery
-              - type: custom:battery-entity
-                entity: sensor.hue_occ_sensor_01_battery
-              - type: custom:battery-entity
-                entity: sensor.hue_wall_switch_01_battery
+        card:
+          type: entities
+        filter:
+         include:
+           - entity_id: sensor.*_battery
+             options:
+               type: custom:battery-entity-row
 
