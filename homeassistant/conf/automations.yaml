@@ -88,34 +88,29 @@
             target:
               entity_id: "{{ entities }}"
 
-- alias: Study room table lamp control
-  description: 'Turn on table lamp if occupancy sensor see noone'
-  trigger:
-    - platform: state 
-      entity_id: binary_sensor.tradfri_occ_sensor_01_occupancy
-      to: 'on' 
-    - platform: state 
-      entity_id: binary_sensor.tradfri_occ_sensor_01_occupancy
-      to: 'off'
-      for:
-        seconds: 30 
-  action:
-    service: "switch.turn_{{ trigger.to_state.state }}"
-    entity_id: switch.askvader_switch_01
+- alias: Woonkamer night lights
+  description: 'Turn on Hecktor lights at night on the montion'
+  use_blueprint:
+    path: homeassistant/motion_light.yaml
+    input:
+      motion_entity: binary_sensor.tradfri_occ_sensor_01_occupancy
+      light_target: 
+        entity_id: light.tradfri_led_e27_white_1000_01_light
+      no_motion_wait: 200 
 
-- alias: Bedroom wall witch
-  description: 'Control bedroom lights with a wall switch'
-  variables:
-    entities:
-      - light.master_bedroom
-  trigger:
-    - entity_id: sensor.hue_wall_switch_01_action
-      platform: state
-      to: 'left_press'
-  action:
-    service: light.toggle
-    target:
-      entity_id: "{{ entities }}"
+      #- alias: Bedroom wall witch
+      #  description: 'Control bedroom lights with a wall switch'
+      #  variables:
+      #    entities:
+      #      - light.master_bedroom
+      #  trigger:
+      #    - entity_id: sensor.hue_wall_switch_01_action
+      #      platform: state
+      #      to: 'left_press'
+      #  action:
+      #    service: light.toggle
+      #    target:
+      #      entity_id: "{{ entities }}"
 
 - alias: "Bedroom 5 buttons switch"
   description: "Tradfri 5 buttons switch in the master bedroom"
