@@ -60,7 +60,7 @@ services:
  
   # Home assistant
   assistant:
-    image: ghcr.io/home-assistant/home-assistant:2023.10
+    image: ghcr.io/home-assistant/home-assistant:2024.2
     container_name: "hass"
     restart: unless-stopped
     network_mode: host
