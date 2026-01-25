@@ -1,0 +1,47 @@
+blueprint:
+  name: Simple light switch button
+  description: Simple integration for MQTT switch to toogle lights
+  domain: automation
+  author: makadaw
+  input:
+    switch_entity:
+      name: MQTT switch device ID
+      selector:
+        entity:
+          multiple: false
+    light_target:
+      name: Light
+      selector:
+        target:
+          entity:
+            domain: light
+
+mode: queued
+max_exceeded: silent
+initial_state: "on"
+
+triggers:
+  - trigger: state
+    entity_id: !input switch_entity
+    not_from: unavailable
+    not_to: unavailable
+
+actions:
+  - choose:
+    - conditions:
+        - condition: template
+          value_template: "{{trigger.to_state.attributes.event_type == 'on'}}"
+      sequence:
+        - action: light.turn_on
+          metadata: {}
+          target: !input light_target 
+          data: {}
+    - conditions:
+        - condition: template
+          value_template: "{{trigger.to_state.attributes.event_type == 'off'}}"
+      sequence:
+        - action: light.turn_off
+          metadata: {}
+          target: !input light_target 
+          data: {}
+

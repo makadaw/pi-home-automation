@@ -48,8 +48,8 @@ blueprint:
       default: 280
       selector:
         number:
-          min: 153
-          max: 454
+          min: 2500 # 400 mireds
+          max: 5000 # 200 mireds
           mode: slider
           step: 1
 
@@ -102,7 +102,7 @@ action:
     target: !input target_light
     data_template:
       brightness_pct: '{{ target_brightness | int }}'
-      color_temp: '{{ target_color_temp | int }}'
+      color_temp_kelvin: '{{ target_color_temp | int }}'
   - wait_for_trigger:
       platform: state
       entity_id: !input motion_entity

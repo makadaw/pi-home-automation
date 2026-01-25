@@ -1,5 +1,7 @@
 homeassistant:
   enabled: true
+  legacy_action_sensor: false
+  experimental_event_entities: true
 mqtt:
   base_topic: zigbee2mqtt
   server: mqtt://mqtt:1883

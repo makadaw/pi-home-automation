@@ -1,12 +1,7 @@
-- alias: Garden Lights off at 12pm midnight
-  trigger:
-    platform: time
-    at: '23:59:00'
-  action:
-    service: switch.turn_off
-    entity_id: switch.control_outlet_01
+# Garden controlls
 
-- alias: Switch Garden lights on at Sunset
+- id: garden-light-on
+  alias: Switch Garden lights on at Sunset
   description: Garden lights control
   use_blueprint:
     path: Knuspel/switches_on_at_sunset.yaml
@@ -15,8 +10,19 @@
         entity_id: switch.control_outlet_01
       elevation_shift: -3
 
+- id: garden-light-off
+  alias: Garden Lights off at 12pm midnight
+  trigger:
+    platform: time
+    at: '23:59:00'
+  action:
+    service: switch.turn_off
+    entity_id: switch.control_outlet_01
+
+# Porch lights
+
 - id: porch_lights_sensor_sun
-  alias: Porch lights
+  alias: Porch lights sensor
   description: 'Control porch lights with an occ sensor and sun position'
   use_blueprint:
     path: local/motion_sun_light.yaml
@@ -28,67 +34,30 @@
       target_brightness: 85
       until_time: 00:00:00
 
-- alias: Porch light button control
+- id: porch-light-switch
+  alias: Porch lights switch
   description: 'Control porch light with button'
-  variables:
-    entities:
-      - light.tradfri_let_e27_806_01
-  trigger:
-    - entity_id: sensor.tradfri_button_03_action
-      platform: state
-      to: 'on'
-    - entity_id: sensor.tradfri_button_03_action
-      platform: state
-      to: 'off'
-  condition: []
-  action:
-    - choose:
-      - conditions:
-          - condition: template
-            value_template: '{{ trigger.to_state.state == ''on'' }}'
-        sequence:
-          - service: light.turn_on
-            target:
-              entity_id: "{{ entities }}"
-      - conditions:
-          - condition: template
-            value_template: '{{ trigger.to_state.state == ''off'' }}'
-        sequence:
-          - service: light.turn_off
-            target:
-              entity_id: "{{ entities }}"
+  use_blueprint:
+    path: local/simple_light_switch.yaml
+    input:
+      switch_entity: event.tradfri_button_03_action
+      light_target:
+        entity_id: light.tradfri_let_e27_806_01
 
-- alias: Woonkamer lights
-  description: 'Control living room light with button'
-  variables:
-    entities:
-      - light.tradfri_led_e27_white_1000_01_light
-  trigger:
-    - entity_id: sensor.tradfri_button_04_action
-      platform: state
-      to: 'on'
-    - entity_id: sensor.tradfri_button_04_action
-      platform: state
-      to: 'off'
-  condition: []
-  action:
-    - choose:
-      - conditions:
-          - condition: template
-            value_template: '{{ trigger.to_state.state == ''on'' }}'
-        sequence:
-          - service: light.turn_on
-            target:
-              entity_id: "{{ entities }}"
-      - conditions:
-          - condition: template
-            value_template: '{{ trigger.to_state.state == ''off'' }}'
-        sequence:
-          - service: light.turn_off
-            target:
-              entity_id: "{{ entities }}"
-
-- alias: Woonkamer night lights
+# Livingroom
+ 
+- id: woonkammer-light-switch
+  alias: Woonkamer lights Hektor switch
+  description: 'Control Hektor with buttons'
+  use_blueprint:
+    path: local/simple_light_switch.yaml
+    input:
+      switch_entity: event.tradfri_button_04_action
+      light_target:
+        entity_id: light.tradfri_led_e27_white_1000_01_light
+ 
+- id: woonkamer-light-sensor
+  alias: Woonkamer night lights sensor
   description: 'Turn on Hecktor lights at night on the montion'
   use_blueprint:
     path: local/night_motion_light.yaml
@@ -99,26 +68,15 @@
       illuminance_threshold: binary_sensor.tradfri_occ_sensor_01_illuminance_above_threshold 
       no_motion_wait: 200 
 
-      #- alias: Bedroom wall witch
-      #  description: 'Control bedroom lights with a wall switch'
-      #  variables:
-      #    entities:
-      #      - light.master_bedroom
-      #  trigger:
-      #    - entity_id: sensor.hue_wall_switch_01_action
-      #      platform: state
-      #      to: 'left_press'
-      #  action:
-      #    service: light.toggle
-      #    target:
-      #      entity_id: "{{ entities }}"
+# Bedroom
 
-- alias: "Bedroom 5 buttons switch"
+- id: bedroom-light-switch
+  alias: "Bedroom 5 buttons switch"
   description: "Tradfri 5 buttons switch in the master bedroom"
   use_blueprint:
     path: local/mqtt-ikea-five-button-remote.yaml
     input:
-      remote: sensor.tradfri_button_02_action
+      remote: event.tradfri_button_02_action
       light: 
         entity_id: light.master_bedroom
       button_left_short:
