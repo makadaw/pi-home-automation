@@ -8,3 +8,6 @@ secrets.yaml
 
 home-assistant.log*
 home-assistant_v2.db*
+
+.ha_run.lock
+backups/
