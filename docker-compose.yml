@@ -1,5 +1,4 @@
 # Home automation docker setup
-version: "3.3"
 services:
 
   # MQTT brocker
@@ -65,3 +64,13 @@ services:
       options:
         max-file: 20
 
+  nginx:
+    restart: always
+    image: nginx:1-alpine
+    ports:
+      - 80:80
+    volumes:
+      - ./nginx/:/etc/nginx/conf.d/
+    depends_on:
+      - assistant
+      - zigbee2mqtt
