@@ -26,11 +26,14 @@ triggers:
     not_from: unavailable
     not_to: unavailable
 
+variables:
+  command: "{{ trigger.to_state.attributes.event_type }}"
+
 actions:
   - choose:
     - conditions:
         - condition: template
-          value_template: "{{trigger.to_state.attributes.event_type == 'on'}}"
+          value_template: "{{ command == 'on' }}"
       sequence:
         - action: light.turn_on
           metadata: {}
@@ -38,7 +41,7 @@ actions:
           data: {}
     - conditions:
         - condition: template
-          value_template: "{{trigger.to_state.attributes.event_type == 'off'}}"
+          value_template: "{{ command == 'off' }}"
       sequence:
         - action: light.turn_off
           metadata: {}
