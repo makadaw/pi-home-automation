@@ -30,7 +30,7 @@
       motion_entity: binary_sensor.hue_occ_sensor_01_occupancy
       elevation_shift: -2
       target_light:
-        entity_id: light.tradfri_let_e27_806_01
+        entity_id: light.kajplats_e27_white_outside
       target_brightness: 85
       until_time: 00:00:00
 
@@ -42,7 +42,7 @@
     input:
       switch_entity: event.tradfri_button_03_action
       light_target:
-        entity_id: light.tradfri_let_e27_806_01
+        entity_id: light.kajplats_e27_white_outside
 
 # Livingroom
  
@@ -76,7 +76,7 @@
   use_blueprint:
     path: local/mqtt-ikea-five-button-remote.yaml
     input:
-      remote: event.tradfri_button_02_action
+      remote: event.tradfri_5_buttons_action
       light: 
         entity_id: light.master_bedroom
       button_left_short:

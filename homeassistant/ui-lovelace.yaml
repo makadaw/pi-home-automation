@@ -39,7 +39,7 @@ views:
         - type: glance
           title: Ground floor
           entities:
-            - entity: light.tradfri_let_e27_806_01
+            - entity: light.kajplats_e27_white_outside
               name: Porch lights
               tap_action:
                 action: toggle
@@ -142,7 +142,7 @@ views:
           - entity: switch.control_outlet_01
             name: Garden Lights
             type: button
-          - entity: light.tradfri_let_e27_806_01
+          - entity: light.kajplats_e27_white_outside
             name: Porch lights
             type: light
   - path: system_state

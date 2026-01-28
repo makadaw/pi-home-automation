@@ -1,11 +1,12 @@
 '0xec1bbdfffea8561f':
-  friendly_name: tradfri_button_02
+  friendly_name: tradfri_5_buttons
   retain: true
   qos: 1
   legacy: true
 '0x000d6ffffe12afe4':
   friendly_name: tradfri_led_e27_white_1000_01
   retain: true
+  availability: true
 '0xccccccfffe9e8300':
   friendly_name: tradfri_led_e27_color_600_01
   retain: true
@@ -35,3 +36,7 @@
   friendly_name: tradfri_button_04
 '0x84ba20fffef2e9ec':
   friendly_name: askvader_switch_01
+'0x00c09b9eff5033bf':
+  friendly_name: kajplats_e27_white_outside
+'0x1035970000115b4f':
+  friendly_name: bilresa_wheel_button_bedroom
