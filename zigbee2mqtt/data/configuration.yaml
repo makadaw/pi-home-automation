@@ -23,4 +23,4 @@ frontend:
   port: 8080
 devices: devices.yaml
 groups: groups.yaml
-version: 4
+version: 5
