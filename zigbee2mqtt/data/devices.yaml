@@ -24,8 +24,6 @@
   friendly_name: tradfri_occ_sensor_01
 '0x84fd27fffee10a6f':
   friendly_name: control_outlet_01
-'0x5c0272fffe9b969d':
-  friendly_name: tradfri_let_e27_806_01
 '0xcc86ecfffe9f45a4':
   friendly_name: tradfri_button_03
   legacy: false
@@ -40,3 +38,5 @@
   friendly_name: kajplats_e27_white_outside
 '0x1035970000115b4f':
   friendly_name: bilresa_wheel_button_bedroom
+  simulated_brightness:
+    delta: 10
