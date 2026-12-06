@@ -2,7 +2,6 @@ homeassistant: !include conf/homeassistant.yaml
 
 # Configure a default setup of Home Assistant (frontend, api, etc)
 default_config:
-http: !include conf/http.yaml
 
 # Integrations
 group: !include_dir_merge_named conf/groups
@@ -25,18 +24,3 @@ tts:
 frontend:
   themes: !include_dir_merge_named conf/themes
 
-lovelace:
-  resources:
-    # Deprecated
-    - url: /local/community/home-assistant-sun-card.js
-      type: module
-    # https://github.com/rejuvenate/lovelace-horizon-card
-    - url: /local/community/lovelace-horizon-card.js?v=1.4.0
-      type: module
-    # https://github.com/thomasloven/lovelace-auto-entities
-    - url: /local/community/auto-entities.js?v=1.16.1
-      type: module
-    # https://github.com/benct/lovelace-battery-entity-row
-    - url: /local/community/battery-entity-row.js?v=1.3.1
-      type: module
-  mode: yaml
