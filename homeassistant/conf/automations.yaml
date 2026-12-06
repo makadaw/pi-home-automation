@@ -88,3 +88,36 @@
           target:
             entity_id: light.tradfri_led_e27_color_600_01_light
 
+- id: bedroom-light-wheel-switch
+  alias: "Bedroom wheel switch"
+  description: "Control bedroom lights with a wheel IKEA switch"
+  use_blueprint:
+    path: local/mqtt-topic-ikea-wheel-button.yaml
+    input:
+      #controller_device: event.bilresa_wheel_button_bedroom_action
+      #scroll_target: light.kajplats_e27_white_outside
+      #scroll_target: light.master_bedroom
+      controller_name: bilresa_wheel_button_bedroom
+      action_on:
+        - service: light.turn_on
+          target:
+            entity_id: light.master_bedroom
+      action_off:
+        - service: light.turn_off
+          target:
+            entity_id: light.master_bedroom
+      action_right:
+        - action: light.turn_on
+          target:
+            entity_id: light.master_bedroom
+          data:
+            transition: 0.1
+            brightness_step_pct: 10
+      action_left:
+        - action: light.turn_on
+          target:
+            entity_id: light.master_bedroom
+          data:
+            transition: 0.1
+            brightness_step_pct: -10
+
